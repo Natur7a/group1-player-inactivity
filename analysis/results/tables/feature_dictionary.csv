@@ -1,0 +1,12 @@
+feature,definition,input
+play_count,Number of play events in the first 120 hours,log1p
+active_days,Distinct 24-hour bins from t0 with at least one play (1 to 5),original scale
+recency_h,Hours from the last observed play to the prediction point,log1p
+median_gap_min,"Median minutes between successive plays, missing for a single play",log1p
+max_gap_h,"Longest inter-play gap in hours, missing for a single play",log1p
+late_share,"Fraction of plays in hours [72, 120), the last two observed days",original scale
+score_mean,Mean score across observed plays,log1p
+score_max,Highest observed score,log1p
+score_sd,Population standard deviation of observed scores,log1p
+zero_share,Fraction of recorded scores equal to zero,original scale
+span_h,"Last minus first observed time in hours, audit only",excluded

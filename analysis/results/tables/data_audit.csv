@@ -1,0 +1,22 @@
+check,value
+Source rows,153929
+Blank identifiers,9
+All-zero identifiers,44
+Unusable timestamps,0
+Missing or non-finite scores,0
+Excluded rows,53
+Usable events,153876
+Usable device keys,25954
+Minimum score,0
+Maximum score,20964
+Zero scores,4471
+Extra exact copies retained,92
+Devices with exact copies,28
+Repeated device-second groups,144
+Device-seconds with distinct scores,74
+First UTC event,2015-01-13 13:54:48+00:00
+Last UTC event,2016-05-24 12:17:25+00:00
+UTC dates covered,498
+UTC dates with zero events,0
+Longest silence in seconds,42202
+Continuous segments,1

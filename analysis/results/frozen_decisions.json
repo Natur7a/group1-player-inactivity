@@ -1,0 +1,68 @@
+{
+  "cache_sha256": "190934732b068723976af01f0b04749223f97c4ea47935deb90bde0f08cadccd",
+  "chosen_parameters": {
+    "Count-only logistic": {
+      "C": 0.01
+    },
+    "Decision tree": {
+      "max_depth": 3,
+      "min_samples_leaf": 80
+    },
+    "Gaussian naive Bayes": {
+      "var_smoothing": 1.0
+    },
+    "Histogram gradient boosting": {
+      "l2_regularization": 3.0,
+      "max_leaf_nodes": 7
+    },
+    "Logistic regression": {
+      "C": 100.0
+    },
+    "Majority dummy": {},
+    "Random forest": {
+      "max_depth": null,
+      "min_samples_leaf": 25
+    }
+  },
+  "configuration_count": 6,
+  "feature_columns": [
+    "play_count",
+    "active_days",
+    "recency_h",
+    "median_gap_min",
+    "max_gap_h",
+    "late_share",
+    "score_mean",
+    "score_max",
+    "score_sd",
+    "zero_share"
+  ],
+  "log1p_columns": [
+    "play_count",
+    "recency_h",
+    "median_gap_min",
+    "max_gap_h",
+    "score_mean",
+    "score_max",
+    "score_sd"
+  ],
+  "positive_class": "inactive",
+  "preferred": "Random forest",
+  "refit_on_validation": false,
+  "seed": 20261214,
+  "selection": "validation macro F1",
+  "source_md5": "30f76ffcf17ec1df0822d64ed6410162",
+  "test_begins_utc": "2016-01-09 05:46:57+00:00",
+  "thresholds": {
+    "Count-only logistic": 0.794,
+    "Decision tree": 0.798,
+    "Gaussian naive Bayes": 0.542,
+    "Histogram gradient boosting": 0.77,
+    "Logistic regression": 0.774,
+    "Majority dummy": 0.5,
+    "Random forest": 0.738
+  },
+  "training_cutoff": 4.0,
+  "training_folds": 3,
+  "validation_begins_utc": "2015-09-14 11:52:15+00:00"
+}

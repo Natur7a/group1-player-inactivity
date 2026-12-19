@@ -1,0 +1,20 @@
+{
+  "model": "Random forest (validation-selected)",
+  "parameters": {
+    "n_estimators": 250,
+    "max_features": "sqrt",
+    "max_depth": null,
+    "min_samples_leaf": 25,
+    "random_state": 20261214
+  },
+  "threshold": 0.738,
+  "busy_starter_cutoff": 4.0,
+  "training_devices": 15082,
+  "training_predictions_utc": [
+    "2015-01-18 13:54:48+00:00",
+    "2015-09-04 11:34:13+00:00"
+  ],
+  "test_devices": 5131,
+  "scikit_learn": "1.7.2",
+  "exported_utc": "2026-12-19 16:40:10"
+}

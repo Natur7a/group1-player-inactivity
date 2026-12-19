@@ -1,0 +1,8 @@
+stage,devices
+Usable device keys,25954
+Excluded at final boundary,301
+Excluded at internal gaps,0
+Eligible before split purges,25653
+Purged before validation,309
+Purged before test,651
+Retained for analysis,24693

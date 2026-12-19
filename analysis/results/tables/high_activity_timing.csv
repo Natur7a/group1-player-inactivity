@@ -1,0 +1,3 @@
+model,group,devices,return,inactive,inactive_rate,TN,FP,FN,TP,fnr,fpr,descriptive_only
+Random forest,No play in final 48 h,1006,102,904,0.8986083499005965,20,82,78,826,0.08628318584070796,0.803921568627451,False
+Random forest,Played in final 48 h,168,84,84,0.5,81,3,71,13,0.8452380952380952,0.03571428571428571,False
