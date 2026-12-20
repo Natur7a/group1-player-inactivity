@@ -1,4 +1,4 @@
-# Player Inactivity Early-Warning
+# Will they play again?
 
 **Predicting player inactivity from early gameplay behavior.** Data Mining final project, Group 1.
 
@@ -10,7 +10,8 @@ Nicholas Anthony Cahyadi.
 
 ## Run the app
 
-Python 3.12 is recommended.
+Use Python 3.12 and run these commands from the repository root. Streamlit loads the theme
+and enables the local illustration from `.streamlit/config.toml` in that directory.
 
 ```bash
 python -m venv .venv
@@ -30,6 +31,20 @@ The app has three tabs:
 | **How the model works** | – | Windows, features, model card and limits |
 
 An uploaded log needs the columns `device`, `score` and `time` (Unix seconds), the same layout as the bundled samples. Gzipped CSV also works.
+
+## Try the presentation examples
+
+- **Slide 7.** Choose **Nine rounds, last at hour 8**, then **Nine rounds, last at hour 115**.
+  The first eight rounds and all scores stay the same. The inactivity score falls from 0.865 to 0.665.
+- **Slides 8–12.** In **Score a player file**, choose **Sample: test period, Jan–May 2016**.
+  Of 5,432 devices, 110 are still being observed and 191 have an open outcome window.
+  The confusion matrix uses the 5,131 complete cases. Switch the miss-rate chart to
+  **Late play among busy starters** to compare the two groups on slide 12.
+- **Slide 15.** In **Check one player**, start with **A few plays, the last on day five**.
+  Add `30, 70` on a new line and click **Run prediction**. The score drops from 0.786 to
+  0.736, just below the 0.738 cutoff. **Reset** restores the selected example.
+
+Run `python -m unittest discover -s tests -v` to check these examples with the bundled model.
 
 ## How it works
 
@@ -54,8 +69,9 @@ An uploaded log needs the columns `device`, `score` and `time` (Unix seconds), t
 | Missed inactivity, busy starters (≥ 4 plays in 5 days) | 15.1% (149 of 988) |
 | Missed inactivity, everyone else | 0.3% (10 of 3,829) |
 
-Busy starters who also played in their last 48 hours are the blind spot: the model missed 71 of 84
-who then went inactive. The app shows this warning with every prediction that falls in that group.
+Among busy starters who went inactive, the model missed 71 of 84 who played on day four or five
+and 78 of 904 who stopped earlier. The single-player view shows a caution when a busy starter
+played late and received no alert.
 
 The **Score a player file → Sample: test period** option rebuilds these numbers from raw events inside the app.
 
@@ -64,13 +80,18 @@ The **Score a player file → Sample: test period** option rebuilds these number
 ```
 app/
   app.py                 Streamlit interface
+  presentation.py        prediction panel, charts, batch results and model guide
+  theme.css              responsive layout and presentation colors
+  fonts/                 Geist, Geist Mono and Jersey 10 with their licenses
+  static/                original handheld artwork from the presentation
   inactivity_core.py     event parsing, feature building, scoring, evaluation
   model/                 trained pipeline (joblib) and model_info.json
   samples/               two sample play logs for the batch tab
 scripts/
   export_model.py        refits the model from the study data and checks it matches the study
+tests/test_app.py        Streamlit checks for the presentation examples
 analysis/                the full study: notebook, report, results tables and figures
-.streamlit/config.toml   app theme
+.streamlit/config.toml   app theme and local image serving
 ```
 
 To retrain the model and regenerate the samples:
